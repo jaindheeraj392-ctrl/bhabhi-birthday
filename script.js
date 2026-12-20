@@ -205,3 +205,67 @@
   document.head.appendChild(style);
 
 })();
+
+/* Birthday Background Music */
+
+(() => {
+  const audio = new Audio("birthday-song.mp3");
+  audio.loop = true;
+  audio.volume = 0.45;
+
+  const savedTime = sessionStorage.getItem("birthdayMusicTime");
+
+  if (savedTime) {
+    audio.currentTime = Number(savedTime);
+  }
+
+  const button = document.createElement("button");
+
+  button.innerHTML = "♫ Play Music";
+  button.id = "birthdayMusicButton";
+
+  button.style.cssText = `
+    position: fixed;
+    bottom: 20px;
+    right: 16px;
+    z-index: 10000;
+    padding: 12px 19px;
+    border: 1px solid #e8c6d8;
+    border-radius: 30px;
+    background: #fff0f6;
+    color: #8b476b;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px #0002;
+    cursor: pointer;
+  `;
+
+  document.body.appendChild(button);
+
+  let playing = false;
+
+  button.addEventListener("click", async () => {
+    if (!playing) {
+      try {
+        await audio.play();
+        playing = true;
+        button.innerHTML = "♫ Pause Music";
+      } catch (error) {
+        button.innerHTML = "Tap to Play ♫";
+      }
+    } else {
+      audio.pause();
+      playing = false;
+      button.innerHTML = "♫ Play Music";
+    }
+  });
+
+  audio.addEventListener("timeupdate", () => {
+    sessionStorage.setItem(
+      "birthdayMusicTime",
+      audio.currentTime
+    );
+  });
+
+})();
+
