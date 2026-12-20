@@ -1,468 +1,473 @@
 
 /* ==========================================
-   SHIPRA BHABHI - COMPLETE BIRTHDAY WEBSITE
+   SHIPRA BHABHI BIRTHDAY WEBSITE
+   Complete JavaScript
    ========================================== */
 
-(() => {
-  "use strict";
+"use strict";
 
-  const $ = (selector) => document.querySelector(selector);
-  const $$ = (selector) => [...document.querySelectorAll(selector)];
+/* ==========================================
+   1. FLOWER PETALS ANIMATION
+   ========================================== */
 
-  // ==========================================
-  // FLOWER PETAL ANIMATION
-  // ==========================================
+function petals(count = 25) {
+  const symbols = ["🌸", "🌷", "💗", "✨", "🌺"];
 
-  function petals(count = 34) {
-    const layer = document.createElement("div");
+  for (let i = 0; i < count; i++) {
+    const petal = document.createElement("div");
 
-    layer.style.cssText = `
-      position:fixed;
-      inset:0;
-      overflow:hidden;
-      pointer-events:none;
-      z-index:9999;
-    `;
+    petal.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
 
-    const flowers = ["🌸", "🌷", "💗", "✨", "🌼"];
+    petal.style.position = "fixed";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.top = "-35px";
+    petal.style.fontSize = (15 + Math.random() * 18) + "px";
+    petal.style.pointerEvents = "none";
+    petal.style.zIndex = "99999";
+    petal.style.transition =
+      "transform 4s linear, opacity 4s ease";
 
-    for (let i = 0; i < count; i++) {
-      const petal = document.createElement("span");
+    document.body.appendChild(petal);
 
-      petal.textContent =
-        flowers[Math.floor(Math.random() * flowers.length)];
-
-      petal.style.cssText = `
-        position:absolute;
-        left:${Math.random() * 100}%;
-        top:-35px;
-        font-size:${16 + Math.random() * 20}px;
-        animation:bhabhiPetalFall ${3 + Math.random() * 3}s linear forwards;
-        animation-delay:${Math.random() * 0.8}s;
-      `;
-
-      layer.appendChild(petal);
-    }
-
-    document.body.appendChild(layer);
-
-    setTimeout(() => layer.remove(), 7000);
-  }
-
-  // ==========================================
-  // GIFT BOX OPENING
-  // ==========================================
-
-  function revealGift() {
-
-    // Open gift box
-    const gift = $(".gift-box");
-
-    if (gift) {
-      gift.classList.add("open");
-    }
-
-    // Show teddy
-    const teddy = $(".teddy");
-
-    if (teddy) {
-      teddy.classList.add("show");
-    }
-
-    // Show birthday message and next button
-    const note = document.getElementById("gift-note");
-
-    if (note) {
-      note.classList.remove("hidden");
-      note.hidden = false;
-      note.style.setProperty("display", "block", "important");
-
-      note.classList.add("show", "visible", "revealed");
-    }
-
-    // Flower celebration
-    petals(42);
-  }
-
-  // ==========================================
-  // BIRTHDAY WISH JAR
-  // ==========================================
-
-  const wishes = [
-    "Aapki zindagi hamesha khushiyon se bhari rahe. 💗",
-
-    "Aapki har muskurahat yun hi bani rahe. ✨",
-
-    "Aapko dher saara pyaar, sukoon aur khushiyan milein. 🌷",
-
-    "Aap hamare parivaar ki bahut pyaari khushi hain. 💐"
-  ];
-
-  let wishIndex = 0;
-
-  function nextWish() {
-
-    const target =
-      $("#wishText") ||
-      $(".wish-text") ||
-      $("#wishMessage") ||
-      $(".wish-message");
-
-    if (target) {
-
-      target.textContent =
-        wishes[wishIndex % wishes.length];
-
-      target.classList.remove("wish-pop");
-
-      void target.offsetWidth;
-
-      target.classList.add("wish-pop");
-    }
-
-    wishIndex++;
-
-    petals(10);
-  }
-
-  // ==========================================
-  // BIRTHDAY CANDLES
-  // ==========================================
-
-  function blowCandles() {
-
-    const flames = $$(
-      ".candle-flame, .flame, .flames, [data-flame]"
-    );
-
-    flames.forEach((flame) => {
-
-      flame.classList.add("blown-out", "off");
-
-      flame.style.opacity = "0";
-
-      flame.style.transform = "scale(0)";
+    requestAnimationFrame(() => {
+      petal.style.transform =
+        `translate(${Math.random() * 100 - 50}px, 110vh) rotate(${Math.random() * 720}deg)`;
+      petal.style.opacity = "0";
     });
 
-    const message =
-      $("#candleMessage") ||
-      $(".candle-message");
+    setTimeout(() => petal.remove(), 4200);
+  }
+}
 
-    if (message) {
 
-      message.hidden = false;
+/* ==========================================
+   2. GIFT BOX REVEAL
+   ========================================== */
 
-      message.classList.add("show", "visible");
+function revealGift() {
+  const gift = document.querySelector(".gift-box");
+  const teddy = document.querySelector(".teddy");
+  const note = document.getElementById("gift-note");
+
+  if (gift) {
+    gift.classList.add("open");
+  }
+
+  if (teddy) {
+    teddy.classList.add("show");
+  }
+
+  if (note) {
+    note.classList.remove("hidden");
+    note.hidden = false;
+    note.style.setProperty("display", "block", "important");
+    note.classList.add("show", "visible", "revealed");
+  }
+
+  petals(42);
+}
+
+
+/* ==========================================
+   3. BIRTHDAY WISHES
+   ========================================== */
+
+const birthdayWishes = [
+  "Aapki zindagi hamesha khushiyon se bhari rahe. 💗",
+
+  "Aapki har muskurahat yun hi bani rahe. ✨",
+
+  "Aapko dher saara pyaar, sukoon aur khushiyan milein. 🌷",
+
+  "Aapke har sapne ko ek khoobsurat manzil mile. 💐",
+
+  "Aap hamesha apno ke beech yun hi khush rahein. 🧸",
+
+  "Aapki zindagi mein har din ek nayi khushi lekar aaye. 💕"
+];
+
+let currentWish = 0;
+let jarOpened = false;
+let wishRevealed = false;
+
+
+/* ==========================================
+   4. MAGICAL WISH JAR
+   ========================================== */
+
+function openWishJar() {
+  const jar = document.getElementById("wish-jar");
+  const paper = document.getElementById("wish-paper");
+  const text = document.getElementById("wish-text");
+
+  if (jarOpened) return;
+
+  jarOpened = true;
+
+  if (jar) {
+    jar.classList.add("open");
+  }
+
+  if (text) {
+    text.textContent = "A little note is waiting for you... 💌";
+  }
+
+  setTimeout(() => {
+    if (paper) {
+      paper.classList.add("show");
     }
 
     petals(18);
+  }, 650);
+}
+
+
+function revealNextWish() {
+  const paper = document.getElementById("wish-paper");
+  const text = document.getElementById("wish-text");
+  const button = document.getElementById("next-wish");
+  const title = document.getElementById("paper-title");
+
+  if (!jarOpened) {
+    openWishJar();
+    return;
   }
 
-  // ==========================================
-  // FINAL SECRET MESSAGE
-  // ==========================================
-
-  function secret() {
-
-    const message =
-      $("#secretMessage") ||
-      $(".secret-message") ||
-      $("#finalMessage");
-
-    if (message) {
-
-      message.hidden = false;
-
-      message.classList.add(
-        "show",
-        "visible",
-        "revealed"
-      );
-
-      message.style.setProperty(
-        "display",
-        "block",
-        "important"
-      );
-
-    } else {
-
-      alert(
-        "Shipra Bhabhi, Aap hamare liye bahut special hain. Aapka har din khushiyon se bhara rahe! 💗"
-      );
-    }
-
-    petals(24);
+  if (!wishRevealed) {
+    wishRevealed = true;
   }
 
-  // ==========================================
-  // MAKE FUNCTIONS AVAILABLE TO HTML
-  // ==========================================
+  if (paper) {
+    paper.classList.add("unfold");
+  }
 
-  window.petals = petals;
-  window.revealGift = revealGift;
-  window.nextWish = nextWish;
-  window.blowCandles = blowCandles;
-  window.secret = secret;
+  if (title) {
+    title.textContent = "A Wish For You 💗";
+  }
 
-  // ==========================================
-  // ANIMATION STYLES
-  // ==========================================
+  if (text) {
+    text.classList.remove("show");
 
-  const style = document.createElement("style");
+    text.textContent = birthdayWishes[currentWish];
 
-  style.textContent = `
+    setTimeout(() => {
+      text.classList.add("show");
+    }, 100);
+  }
 
-    @keyframes bhabhiPetalFall {
-      0% {
-        transform: translateY(-20px) rotate(0deg);
-        opacity: 0;
-      }
+  if (button) {
+    button.style.display = "inline-block";
+  }
 
-      10% {
-        opacity: 1;
-      }
+  currentWish++;
 
-      100% {
-        transform: translateY(110vh) rotate(540deg);
-        opacity: 0;
-      }
-    }
+  if (currentWish >= birthdayWishes.length) {
+    currentWish = 0;
+  }
 
-    .wish-pop {
-      animation: bhabhiWishPop .45s ease;
-    }
-
-    @keyframes bhabhiWishPop {
-      0% {
-        opacity: .25;
-        transform: translateY(8px) scale(.98);
-      }
-
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-  `;
-
-  document.head.appendChild(style);
-
-})();
+  petals(12);
+}
 
 
-// ==========================================
-// CONTINUOUS BIRTHDAY BACKGROUND MUSIC
-// ==========================================
+/* Old function name compatibility */
 
-(() => {
+function nextWish() {
+  revealNextWish();
+}
 
-  "use strict";
 
-  const STORAGE_KEY = "shipraBirthdayMusic";
+/* ==========================================
+   5. BIRTHDAY CAKE INTERACTION
+   ========================================== */
 
-  let savedState = null;
+let cakeTouched = false;
 
+function blowCandles() {
+  const cake = document.getElementById("cake");
+  const note = document.getElementById("cake-note");
+
+  if (cake) {
+    cake.style.transform = "scale(1.15) rotate(-5deg)";
+
+    setTimeout(() => {
+      cake.style.transform = "scale(1)";
+    }, 500);
+  }
+
+  if (note) {
+    note.textContent =
+      "May all your beautiful wishes come true, Shipra Bhabhi! 💗✨";
+  }
+
+  if (!cakeTouched) {
+    cakeTouched = true;
+    petals(30);
+  }
+}
+
+
+/* ==========================================
+   6. SECRET SURPRISE
+   ========================================== */
+
+function secret() {
+  const message =
+    document.getElementById("secret-message") ||
+    document.getElementById("secretMessage") ||
+    document.querySelector(".secret-message");
+
+  if (message) {
+    message.hidden = false;
+    message.style.display = "block";
+    message.classList.add("show", "visible");
+  }
+
+  petals(35);
+}
+
+
+/* ==========================================
+   7. MUSIC PLAYER
+   Music continues across page navigation
+   ========================================== */
+
+const MUSIC_FILE = "birthday-song.mp3";
+
+const MUSIC_KEYS = {
+  time: "shipraBirthdayMusicTime",
+  playing: "shipraBirthdayMusicPlaying"
+};
+
+let birthdayAudio = null;
+let musicButton = null;
+let musicRestoreTime = 0;
+
+
+function safeGet(key) {
   try {
-
-    savedState = JSON.parse(
-      sessionStorage.getItem(STORAGE_KEY)
-    );
-
+    return sessionStorage.getItem(key);
   } catch (error) {
+    return null;
+  }
+}
 
-    savedState = null;
 
+function safeSet(key, value) {
+  try {
+    sessionStorage.setItem(key, value);
+  } catch (error) {
+    // Storage may be unavailable.
+  }
+}
+
+
+function saveMusicProgress() {
+  if (!birthdayAudio) return;
+
+  if (
+    Number.isFinite(birthdayAudio.currentTime) &&
+    birthdayAudio.currentTime >= 0
+  ) {
+    safeSet(
+      MUSIC_KEYS.time,
+      String(birthdayAudio.currentTime)
+    );
   }
 
-  const audio = document.createElement("audio");
+  safeSet(
+    MUSIC_KEYS.playing,
+    birthdayAudio.paused ? "false" : "true"
+  );
+}
 
-  audio.src = "./birthday-song.mp3";
-  audio.loop = true;
-  audio.preload = "auto";
-  audio.volume = 0.5;
 
-  let wantsMusic = savedState?.shouldPlay === true;
+function updateMusicButton() {
+  if (!musicButton || !birthdayAudio) return;
 
-  // ==========================================
-  // SAVE MUSIC POSITION
-  // ==========================================
+  if (birthdayAudio.paused) {
+    musicButton.textContent = "♫ Play Music";
+    musicButton.setAttribute("aria-label", "Play birthday music");
+  } else {
+    musicButton.textContent = "♫ Pause Music";
+    musicButton.setAttribute("aria-label", "Pause birthday music");
+  }
+}
 
-  function saveMusicState() {
 
-    try {
+function playBirthdayMusic() {
+  if (!birthdayAudio) return;
 
-      sessionStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify({
+  birthdayAudio.play()
+    .then(() => {
+      safeSet(MUSIC_KEYS.playing, "true");
+      updateMusicButton();
+    })
+    .catch(() => {
+      safeSet(MUSIC_KEYS.playing, "false");
+      updateMusicButton();
+    });
+}
 
-          time: audio.currentTime || savedState?.time || 0,
 
-          shouldPlay: wantsMusic
+function toggleBirthdayMusic() {
+  if (!birthdayAudio) return;
 
-        })
-      );
+  if (birthdayAudio.paused) {
+    playBirthdayMusic();
+  } else {
+    birthdayAudio.pause();
+    saveMusicProgress();
+    updateMusicButton();
+  }
+}
 
-    } catch (error) {
 
-      console.log("Music state could not be saved.");
+function setupBirthdayMusic() {
+  // Reuse an existing audio element, if present.
+  birthdayAudio = document.querySelector("audio");
 
-    }
-
+  if (!birthdayAudio) {
+    birthdayAudio = document.createElement("audio");
+    birthdayAudio.id = "birthday-audio";
+    document.body.appendChild(birthdayAudio);
   }
 
-  // ==========================================
-  // MUSIC BUTTON DESIGN
-  // ==========================================
+  if (!birthdayAudio.getAttribute("src")) {
+    birthdayAudio.src = MUSIC_FILE;
+  }
 
-  const button = document.createElement("button");
+  birthdayAudio.preload = "auto";
 
-  button.id = "birthdayMusicButton";
+  // Restore saved song position.
+  const savedTime = parseFloat(
+    safeGet(MUSIC_KEYS.time) || "0"
+  );
 
-  button.textContent = wantsMusic
-    ? "♫ Tap to Continue"
-    : "♫ Play Music";
+  musicRestoreTime =
+    Number.isFinite(savedTime) && savedTime > 0
+      ? savedTime
+      : 0;
 
-  button.style.cssText = `
-
-    position:fixed;
-    bottom:20px;
-    right:16px;
-    z-index:99999;
-    padding:13px 20px;
-    border:1px solid #e8c6d8;
-    border-radius:30px;
-    background:#fff0f6;
-    color:#8b476b;
-    font-size:14px;
-    font-weight:bold;
-    box-shadow:0 4px 15px #0002;
-    cursor:pointer;
-
-  `;
-
-  document.body.appendChild(button);
-
-  // ==========================================
-  // RESTORE PREVIOUS SONG POSITION
-  // ==========================================
-
-  audio.addEventListener("loadedmetadata", async () => {
-
+  birthdayAudio.addEventListener("loadedmetadata", () => {
     if (
-      savedState &&
-      Number.isFinite(savedState.time)
+      musicRestoreTime > 0 &&
+      musicRestoreTime < birthdayAudio.duration
     ) {
+      birthdayAudio.currentTime = musicRestoreTime;
+    }
 
-      try {
+    musicRestoreTime = 0;
+  });
 
-        audio.currentTime = Math.min(
-          savedState.time,
-          audio.duration || savedState.time
-        );
+  // Save progress while music plays.
+  birthdayAudio.addEventListener(
+    "timeupdate",
+    saveMusicProgress
+  );
 
-      } catch (error) {
+  birthdayAudio.addEventListener(
+    "play",
+    updateMusicButton
+  );
 
-        console.log("Could not restore song position.");
+  birthdayAudio.addEventListener(
+    "pause",
+    updateMusicButton
+  );
 
+  birthdayAudio.addEventListener("ended", () => {
+    safeSet(MUSIC_KEYS.playing, "false");
+    safeSet(MUSIC_KEYS.time, "0");
+    updateMusicButton();
+  });
+
+  // Reuse an existing music button if available.
+  musicButton =
+    document.getElementById("music-toggle") ||
+    document.getElementById("musicButton") ||
+    document.querySelector(".music-toggle") ||
+    document.querySelector("[data-music-toggle]");
+
+  // Create the button if the page doesn't already have one.
+  if (!musicButton) {
+    musicButton = document.createElement("button");
+    musicButton.id = "music-toggle";
+    musicButton.type = "button";
+
+    musicButton.style.position = "fixed";
+    musicButton.style.bottom = "20px";
+    musicButton.style.right = "18px";
+    musicButton.style.zIndex = "99999";
+    musicButton.style.padding = "12px 18px";
+    musicButton.style.border = "1px solid #e7c6dc";
+    musicButton.style.borderRadius = "30px";
+    musicButton.style.background = "#fff7fc";
+    musicButton.style.color = "#98698d";
+    musicButton.style.fontSize = "14px";
+    musicButton.style.cursor = "pointer";
+    musicButton.style.boxShadow =
+      "0 5px 18px rgba(160,110,150,.18)";
+
+    document.body.appendChild(musicButton);
+  }
+
+  musicButton.type = "button";
+
+  musicButton.addEventListener(
+    "click",
+    toggleBirthdayMusic
+  );
+
+  updateMusicButton();
+
+  // Continue playing if it was playing on the previous page.
+  const shouldResume =
+    safeGet(MUSIC_KEYS.playing) === "true";
+
+  if (shouldResume) {
+    const tryResume = () => {
+      playBirthdayMusic();
+    };
+
+    if (birthdayAudio.readyState >= 1) {
+      if (musicRestoreTime > 0) {
+        birthdayAudio.currentTime = musicRestoreTime;
+        musicRestoreTime = 0;
       }
 
+      tryResume();
+    } else {
+      birthdayAudio.addEventListener(
+        "loadedmetadata",
+        tryResume,
+        { once: true }
+      );
     }
+  }
+}
 
-    // Try automatic playback on next page
-    if (wantsMusic) {
 
-      try {
+/* ==========================================
+   8. SAVE MUSIC WHEN PAGE CHANGES
+   ========================================== */
 
-        await audio.play();
+window.addEventListener("pagehide", () => {
+  saveMusicProgress();
+});
 
-        button.textContent = "♫ Pause Music";
 
-      } catch (error) {
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    saveMusicProgress();
+  }
+});
 
-        button.textContent = "♫ Tap to Continue";
 
-      }
+/* ==========================================
+   9. INITIALIZE WEBSITE
+   ========================================== */
 
-    }
-
-  });
-
-  // ==========================================
-  // PLAY / PAUSE MUSIC
-  // ==========================================
-
-  button.addEventListener("click", async () => {
-
-    try {
-
-      if (audio.paused) {
-
-        await audio.play();
-
-        wantsMusic = true;
-
-        button.textContent = "♫ Pause Music";
-
-      } else {
-
-        audio.pause();
-
-        wantsMusic = false;
-
-        button.textContent = "♫ Play Music";
-
-      }
-
-      saveMusicState();
-
-    } catch (error) {
-
-      button.textContent = "♫ Tap to Continue";
-
-      console.error("Music playback error:", error);
-
-    }
-
-  });
-
-  // ==========================================
-  // SAVE SONG POSITION WHILE PLAYING
-  // ==========================================
-
-  audio.addEventListener("timeupdate", () => {
-
-    if (!audio.paused) {
-
-      saveMusicState();
-
-    }
-
-  });
-
-  // ==========================================
-  // SAVE BEFORE LEAVING PAGE
-  // ==========================================
-
-  window.addEventListener("pagehide", () => {
-
-    saveMusicState();
-
-  });
-
-  // ==========================================
-  // SONG ENDED
-  // ==========================================
-
-  audio.addEventListener("ended", () => {
-
-    button.textContent = "♫ Play Music";
-
-    wantsMusic = false;
-
-    saveMusicState();
-
-  });
-
-})();
+document.addEventListener("DOMContentLoaded", () => {
+  setupBirthdayMusic();
+});
