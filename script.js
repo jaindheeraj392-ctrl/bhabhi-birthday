@@ -192,10 +192,22 @@
 
 
 // ==================================
-// BIRTHDAY BACKGROUND MUSIC PLAYER
+// CONTINUOUS BIRTHDAY BACKGROUND MUSIC
 // ==================================
 
 (() => {
+  const STORAGE_KEY = "shipraBirthdayMusic";
+
+  let savedState = null;
+
+  try {
+    savedState = JSON.parse(
+      sessionStorage.getItem(STORAGE_KEY)
+    );
+  } catch (error) {
+    savedState = null;
+  }
+
   const audio = document.createElement("audio");
 
   audio.src = "./birthday-song.mp3";
@@ -203,10 +215,28 @@
   audio.preload = "auto";
   audio.volume = 0.5;
 
+  let wantsMusic = savedState?.shouldPlay === true;
+
+  function saveMusicState() {
+    try {
+      sessionStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          time: audio.currentTime || savedState?.time || 0,
+          shouldPlay: wantsMusic
+        })
+      );
+    } catch (error) {
+      console.log("Music state could not be saved.");
+    }
+  }
+
   const button = document.createElement("button");
 
   button.id = "birthdayMusicButton";
-  button.textContent = "♫ Play Music";
+  button.textContent = wantsMusic
+    ? "♫ Tap to Continue"
+    : "♫ Play Music";
 
   button.style.cssText = `
     position:fixed;
@@ -226,23 +256,67 @@
 
   document.body.appendChild(button);
 
+  // RESTORE PREVIOUS SONG POSITION
+  audio.addEventListener("loadedmetadata", async () => {
+    if (savedState && Number.isFinite(savedState.time)) {
+      try {
+        audio.currentTime = Math.min(
+          savedState.time,
+          audio.duration || savedState.time
+        );
+      } catch (error) {
+        console.log("Could not restore song position.");
+      }
+    }
+
+    // TRY TO CONTINUE MUSIC ON THE NEXT PAGE
+    if (wantsMusic) {
+      try {
+        await audio.play();
+        button.textContent = "♫ Pause Music";
+      } catch (error) {
+        button.textContent = "♫ Tap to Continue";
+      }
+    }
+  });
+
+  // PLAY / PAUSE BUTTON
   button.addEventListener("click", async () => {
     try {
       if (audio.paused) {
         await audio.play();
+        wantsMusic = true;
         button.textContent = "♫ Pause Music";
       } else {
         audio.pause();
+        wantsMusic = false;
         button.textContent = "♫ Play Music";
       }
+
+      saveMusicState();
+
     } catch (error) {
+      button.textContent = "♫ Tap to Continue";
       console.error("Music playback error:", error);
-      button.textContent = "Try Again ♫";
     }
+  });
+
+  // SAVE SONG POSITION WHILE PLAYING
+  audio.addEventListener("timeupdate", () => {
+    if (!audio.paused) {
+      saveMusicState();
+    }
+  });
+
+  // SAVE BEFORE LEAVING THE PAGE
+  window.addEventListener("pagehide", () => {
+    saveMusicState();
   });
 
   audio.addEventListener("ended", () => {
     button.textContent = "♫ Play Music";
+    wantsMusic = false;
+    saveMusicState();
   });
 
 })();
