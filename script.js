@@ -58,9 +58,10 @@
     }
 
     const note =
-      $("#giftNote") ||
-      $(".gift-note") ||
-      $(".gift-message");
+  $("#giftNote") ||
+  $("#gift-note") ||
+  $(".gift-note") ||
+  $(".gift-message");
 
     if (note) {
       note.classList.add("show", "visible", "revealed");
