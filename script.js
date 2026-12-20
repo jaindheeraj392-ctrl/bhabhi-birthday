@@ -64,7 +64,10 @@
   $(".gift-message");
 
     if (note) {
-      note.classList.add("show", "visible", "revealed");
+  note.classList.remove("hidden");
+  note.hidden = false;
+  note.style.display = "block";
+  note.classList.add("show", "visible", "revealed");
     }
 
     const message = $("#giftMessage");
